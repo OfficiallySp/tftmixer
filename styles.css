@@ -58,7 +58,7 @@ button:hover {
 
 .trait-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 10px;
 }
 
@@ -103,4 +103,140 @@ button:hover {
 
 .community-presets li {
   margin-bottom: 5px;
+}
+
+.set-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.set-tabs button {
+  margin-top: 0;
+  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e0e0e0;
+}
+
+.set-tabs button:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.set-tabs button[aria-selected="true"] {
+  background-color: #8b5cf6;
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.set-badge {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #facc15;
+  color: #1a1a1a;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.set-empty {
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0px 0px 5px 1px #ebebeb;
+}
+
+.set-empty p,
+.set-note {
+  color: #e0e0e0;
+  margin-bottom: 0;
+}
+
+.mixer-status {
+  color: #fca5a5;
+  margin: 8px 0 0;
+}
+
+.mixer-status:empty {
+  display: none;
+}
+
+.legal {
+  color: #bdbdbd;
+  font-size: 0.85em;
+}
+
+/* Side gutter for the page content; the OfficiallySp bar stays full width. */
+body {
+  padding: 0 16px;
+}
+
+.officiallysp-bar {
+  margin: 0 -16px;
+}
+
+/* One row per track: the checkbox stays on the left and long layer names wrap beside it. */
+.track-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.track-row input {
+  flex-shrink: 0;
+  margin-top: 0.35em;
+}
+
+.track-row label {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  button {
+    padding: 8px 14px;
+  }
+
+  .set-tabs button {
+    flex: 1 1 auto;
+  }
+
+  .container {
+    flex-direction: column;
+    max-width: none;
+    margin: 24px 0;
+    padding: 0;
+  }
+
+  /* Presets sit above the tracks and flow in rows instead of a 300px side column. */
+  .community-presets {
+    order: -1;
+    width: auto;
+    margin: 0 0 16px;
+  }
+
+  .community-presets ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .community-presets li {
+    margin: 0;
+  }
+
+  .community-presets li button {
+    margin-top: 0;
+  }
+
+  .trait-container {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  }
 }
